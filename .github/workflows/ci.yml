@@ -26,6 +26,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install test dependencies
+        run: python -m pip install -r backend/requirements-dev.txt
+
+      - name: Run automated tests
+        run: python -m pytest -v
+        working-directory: backend
+
       - name: Check Python syntax
         run: python -m compileall -q backend/app
 
